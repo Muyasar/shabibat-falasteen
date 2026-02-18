@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شبيبة فلسطين — فرقة دبكة فلسطينية | Shabibat Falasteen</title>
+<meta name="description" content="شبيبة فلسطين — فرقة دبكة فلسطينية محترفة في الإمارات. أعراس، حفلات، مهرجانات. احجز الآن!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#0a0a0a;--dark:#0f0f0f;--card:#161616;
+  --red:#CE1126;--green:#007A3D;--white:#fff;--gold:#D4AF37;
+  --gray:#888;--border:#252525;--accent:#CE1126;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:var(--black);color:var(--white);line-height:1.7;direction:rtl}
+a{color:inherit;text-decoration:none}
+img,video{max-width:100%;display:block}
+
+/* Palestinian flag stripe */
+.flag-stripe{height:4px;background:linear-gradient(90deg,var(--black) 0%,var(--black) 25%,var(--white) 25%,var(--white) 50%,var(--green) 50%,var(--green) 75%,var(--red) 75%,var(--red) 100%);position:fixed;top:0;left:0;right:0;z-index:1000}
+
+/* NAV */
+nav{position:fixed;top:4px;left:0;right:0;z-index:999;padding:12px 0;transition:background .3s}
+nav.scrolled{background:rgba(10,10,10,.97);backdrop-filter:blur(12px)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-size:1.4rem;font-weight:900;color:var(--white)}
+.nav-logo span{color:var(--red)}
+.nav-links{display:flex;gap:24px;list-style:none}
+.nav-links a{font-size:.9rem;font-weight:600;transition:color .3s;letter-spacing:1px}
+.nav-links a:hover{color:var(--red)}
+.nav-toggle{display:none;background:none;border:none;color:var(--white);font-size:1.5rem;cursor:pointer}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('media/hero_web.jpg') center/cover no-repeat}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.3) 0%,rgba(10,10,10,.85) 100%)}
+.hero-content{position:relative;z-index:2;text-align:center;padding:20px}
+.hero h1{font-size:clamp(2.5rem,7vw,5rem);font-weight:900;line-height:1.15;margin-bottom:12px;text-shadow:0 4px 30px rgba(0,0,0,.8)}
+.hero .en-name{font-size:clamp(1rem,3vw,1.5rem);font-weight:700;color:var(--red);letter-spacing:6px;text-transform:uppercase;margin-bottom:8px;direction:ltr}
+.hero .tagline{font-size:clamp(.95rem,2.5vw,1.2rem);color:rgba(255,255,255,.7);margin-bottom:36px;letter-spacing:2px}
+.hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 32px;font-family:'Cairo',sans-serif;font-size:1rem;font-weight:700;border:none;cursor:pointer;transition:all .3s;border-radius:8px}
+.btn-primary{background:var(--red);color:#fff}
+.btn-primary:hover{background:#a00e1f;transform:translateY(-2px)}
+.btn-outline{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.3)}
+.btn-outline:hover{background:rgba(255,255,255,.1);border-color:#fff}
+.btn-green{background:#25D366;color:#fff}
+.btn-green:hover{background:#1da851;transform:translateY(-2px)}
+
+/* SECTIONS */
+section{padding:80px 24px}
+.container{max-width:1200px;margin:0 auto}
+.section-title{text-align:center;margin-bottom:48px}
+.section-title h2{font-size:clamp(2rem,5vw,3rem);font-weight:900;margin-bottom:8px}
+.section-title .line{width:60px;height:4px;background:var(--red);margin:0 auto 16px;border-radius:2px}
+.section-title p{color:var(--gray);max-width:600px;margin:0 auto;font-size:1.05rem}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.about-img{border-radius:12px;overflow:hidden;border:2px solid var(--border)}
+.about-img img{width:100%;height:100%;object-fit:cover}
+.about-text h3{font-size:1.8rem;font-weight:700;margin-bottom:16px;color:var(--red)}
+.about-text p{color:#bbb;margin-bottom:16px;font-size:1.05rem}
+.stats{display:flex;gap:32px;margin-top:24px}
+.stat{text-align:center}
+.stat .num{font-size:2.5rem;font-weight:900;color:var(--red)}
+.stat .label{font-size:.85rem;color:var(--gray)}
+
+/* SERVICES */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px}
+.service-card{background:var(--card);border:1px solid var(--border);padding:32px;text-align:center;transition:all .3s;border-radius:12px}
+.service-card:hover{border-color:var(--red);transform:translateY(-4px)}
+.service-icon{font-size:3rem;margin-bottom:16px}
+.service-card h3{font-size:1.3rem;font-weight:700;margin-bottom:8px}
+.service-card p{color:var(--gray);font-size:.95rem}
+
+/* GALLERY */
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.gallery-item{border-radius:12px;overflow:hidden;border:1px solid var(--border);aspect-ratio:4/3;position:relative}
+.gallery-item.wide{grid-column:span 2;aspect-ratio:16/9}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.gallery-item:hover img{transform:scale(1.05)}
+.gallery-item video{width:100%;height:100%;object-fit:cover;background:#000}
+.gallery-item .play-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.3);transition:opacity .3s;cursor:pointer}
+.gallery-item:hover .play-overlay{opacity:1}
+.play-overlay span{width:60px;height:60px;background:rgba(206,17,38,.9);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem}
+
+/* INSTAGRAM FEED */
+.insta-feed{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:24px}
+.insta-post{aspect-ratio:1;border-radius:12px;overflow:hidden;border:1px solid var(--border);position:relative;cursor:pointer}
+.insta-post img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.insta-post:hover img{transform:scale(1.05)}
+.insta-post .insta-overlay{position:absolute;inset:0;background:rgba(206,17,38,.7);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s}
+.insta-post:hover .insta-overlay{opacity:1}
+.insta-overlay span{font-size:2rem}
+
+/* INSTAGRAM CTA */
+.insta-section{text-align:center;padding:60px 24px;background:linear-gradient(135deg,#833AB4,#E1306C,#F77737)}
+.insta-section h3{font-size:2rem;font-weight:900;margin-bottom:8px}
+.insta-section p{color:rgba(255,255,255,.85);margin-bottom:24px;font-size:1.1rem}
+.insta-btn{display:inline-flex;align-items:center;gap:10px;padding:14px 32px;background:#fff;color:#000;font-weight:700;font-size:1rem;border-radius:50px;transition:transform .3s}
+.insta-btn:hover{transform:scale(1.05)}
+
+/* BOOKING */
+.booking{background:var(--dark)}
+.booking-inner{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.booking-info h3{font-size:1.8rem;font-weight:700;color:var(--red);margin-bottom:16px}
+.booking-info p{color:#bbb;margin-bottom:24px;font-size:1.05rem}
+.contact-item{display:flex;align-items:center;gap:12px;margin-bottom:16px;font-size:1.05rem}
+.contact-item .icon{width:40px;height:40px;background:var(--card);border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.booking-form{background:var(--card);border:1px solid var(--border);padding:32px;border-radius:12px}
+.form-group{margin-bottom:20px}
+.form-group label{display:block;font-weight:600;margin-bottom:6px;font-size:.95rem}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:12px 16px;background:var(--black);border:1px solid var(--border);color:var(--white);font-family:'Cairo',sans-serif;font-size:1rem;border-radius:8px;transition:border .3s}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--red)}
+.form-group textarea{height:100px;resize:vertical}
+.form-group select option{background:var(--dark)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+/* Success toast */
+.toast{position:fixed;bottom:-100px;left:50%;transform:translateX(-50%);background:var(--green);color:#fff;padding:16px 32px;border-radius:12px;font-weight:700;font-size:1rem;z-index:2000;transition:bottom .4s ease;box-shadow:0 8px 30px rgba(0,122,61,.4)}
+.toast.show{bottom:32px}
+
+/* FOOTER */
+footer{background:var(--dark);padding:40px 24px;text-align:center;border-top:1px solid var(--border)}
+footer .logo{font-size:1.8rem;font-weight:900;margin-bottom:8px}
+footer .logo span{color:var(--red)}
+footer p{color:var(--gray);font-size:.9rem}
+.flag-bar{height:3px;background:linear-gradient(90deg,var(--black) 25%,var(--white) 25%,var(--white) 50%,var(--green) 50%,var(--green) 75%,var(--red) 75%)}
+
+/* Keffiyeh divider */
+.keffiyeh-divider{height:20px;background:repeating-linear-gradient(45deg,transparent,transparent 5px,rgba(255,255,255,.02) 5px,rgba(255,255,255,.02) 10px)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .nav-links{display:none;position:absolute;top:100%;right:0;left:0;background:rgba(10,10,10,.98);flex-direction:column;padding:20px;gap:16px}
+  .nav-links.open{display:flex}
+  .nav-toggle{display:block}
+  .about-grid,.booking-inner{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .stats{flex-wrap:wrap;gap:16px}
+  .gallery-grid{grid-template-columns:1fr}
+  .gallery-item.wide{grid-column:span 1}
+  .insta-feed{grid-template-columns:repeat(2,1fr)}
+  section{padding:60px 16px}
+}
+
+/* Scroll animations */
+.fade-up{opacity:0;transform:translateY(30px);transition:all .6s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<!-- Flag Stripe -->
+<div class="flag-stripe"></div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Navigation -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">شبيبة <span>فلسطين</span></a>
+    <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+    <ul class="nav-links">
+      <li><a href="#about">من نحن</a></li>
+      <li><a href="#services">خدماتنا</a></li>
+      <li><a href="#gallery">معرض الأعمال</a></li>
+      <li><a href="#instagram">إنستغرام</a></li>
+      <li><a href="#booking">احجز الآن</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="en-name">Shabibat Falasteen</div>
+    <h1>شبيبة فلسطين</h1>
+    <p class="tagline">فرقة دبكة فلسطينية محترفة — تراث، إيقاع، طاقة</p>
+    <div class="hero-btns">
+      <a href="#booking" class="btn btn-primary">📞 احجز الآن</a>
+      <a href="#gallery" class="btn btn-outline">🎬 شاهد أعمالنا</a>
+    </div>
+  </div>
+</section>
+
+<div class="keffiyeh-divider"></div>
+
+<!-- About -->
+<section id="about">
+  <div class="container">
+    <div class="section-title fade-up">
+      <div class="line"></div>
+      <h2>من نحن</h2>
+      <p>شبيبة فلسطين — صوت التراث الفلسطيني في الإمارات</p>
+    </div>
+    <div class="about-grid fade-up">
+      <div class="about-img">
+        <img src="media/hero2_web.jpg" alt="شبيبة فلسطين — عرض دبكة">
+      </div>
+      <div class="about-text">
+        <h3>الدبكة هوية وفن</h3>
+        <p>شبيبة فلسطين فرقة دبكة فلسطينية محترفة تأسست في الإمارات العربية المتحدة. نقدم عروض دبكة حية تنبض بالتراث الفلسطيني الأصيل — من إيقاع الطبل إلى حركات الدبكة المتناسقة.</p>
+        <p>فريقنا يجمع بين الشباب الفلسطيني المتحمس والموهوب، نحمل تراثنا بفخر ونقدمه بأعلى مستوى من الاحترافية في كل مناسبة.</p>
+        <div class="stats">
+          <div class="stat"><div class="num">🇵🇸</div><div class="label">فلسطيني أصيل</div></div>
+          <div class="stat"><div class="num">UAE</div><div class="label">الإمارات</div></div>
+          <div class="stat"><div class="num">+10</div><div class="label">فنانين</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="keffiyeh-divider"></div>
+
+<!-- Services -->
+<section id="services" style="background:var(--dark)">
+  <div class="container">
+    <div class="section-title fade-up">
+      <div class="line"></div>
+      <h2>خدماتنا</h2>
+      <p>نحيي جميع المناسبات بعروض دبكة فلسطينية لا تُنسى</p>
+    </div>
+    <div class="services-grid fade-up">
+      <div class="service-card">
+        <div class="service-icon">🕊️</div>
+        <h3>أعراس وزفاف</h3>
+        <p>زفة العريس والعروس بأجمل الأهازيج الفلسطينية. دبكة تشعل الفرحة وتنسي العمر.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🎉</div>
+        <h3>حفلات ومناسبات</h3>
+        <p>أعياد ميلاد، تخرج، مناسبات عائلية — طاقة وحماس يرفع أي مناسبة.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏢</div>
+        <h3>فعاليات الشركات</h3>
+        <p>عروض احترافية للمهرجانات والمعارض. تجربة ثقافية فريدة تبهر ضيوفكم.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🎵</div>
+        <h3>حفلات خاصة</h3>
+        <p>عروض مخصصة حسب الطلب — من دبكة تقليدية إلى عروض مميزة.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="keffiyeh-divider"></div>
+
+<!-- Gallery -->
+<section id="gallery">
+  <div class="container">
+    <div class="section-title fade-up">
+      <div class="line"></div>
+      <h2>معرض الأعمال</h2>
+      <p>لحظات من عروضنا الحية — تراث وطاقة على المسرح</p>
+    </div>
+
+    <div class="gallery-grid fade-up">
+      <div class="gallery-item wide">
+        <img src="media/img1.jpg" alt="عرض دبكة">
+      </div>
+      <div class="gallery-item">
+        <img src="media/img2.jpg" alt="فريق شبيبة فلسطين">
+      </div>
+      <div class="gallery-item">
+        <img src="media/img6.jpg" alt="دبكة حية">
+      </div>
+      <div class="gallery-item">
+        <img src="media/img3.jpg" alt="عرض">
+      </div>
+      <div class="gallery-item">
+        <img src="media/img4.jpg" alt="أداء">
+      </div>
+      <div class="gallery-item">
+        <img src="media/img5.jpg" alt="مناسبة">
+      </div>
+      <div class="gallery-item">
+        <img src="media/img7.jpg" alt="حفلة">
+      </div>
+    </div>
+
+    <!-- Videos -->
+    <div style="margin-top:24px">
+      <div class="gallery-grid fade-up">
+        <div class="gallery-item wide">
+          <video src="media/web_video1.mp4" preload="metadata" playsinline muted></video>
+          <div class="play-overlay" onclick="toggleVideo(this)"><span>▶</span></div>
+        </div>
+        <div class="gallery-item wide">
+          <video src="media/web_video2.mp4" preload="metadata" playsinline muted></video>
+          <div class="play-overlay" onclick="toggleVideo(this)"><span>▶</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="keffiyeh-divider"></div>
+
+<!-- Instagram Section -->
+<section id="instagram" style="background:var(--dark)">
+  <div class="container">
+    <div class="section-title fade-up">
+      <div class="line"></div>
+      <h2>تابعونا على إنستغرام</h2>
+      <p>آخر أعمالنا وكواليس التدريبات — @shabibatfalasteen</p>
+    </div>
+
+    <!-- Instagram embed grid -->
+    <div class="insta-feed fade-up" id="instaFeed">
+      <!-- Populated by recent Instagram content links -->
+      <a href="https://www.instagram.com/shabibatfalasteen/" target="_blank" class="insta-post">
+        <img src="media/img1.jpg" alt="@shabibatfalasteen">
+        <div class="insta-overlay"><span>📸</span></div>
+      </a>
+      <a href="https://www.instagram.com/shabibatfalasteen/" target="_blank" class="insta-post">
+        <img src="media/hero2_web.jpg" alt="@shabibatfalasteen">
+        <div class="insta-overlay"><span>📸</span></div>
+      </a>
+      <a href="https://www.instagram.com/shabibatfalasteen/" target="_blank" class="insta-post">
+        <img src="media/img2.jpg" alt="@shabibatfalasteen">
+        <div class="insta-overlay"><span>📸</span></div>
+      </a>
+      <a href="https://www.instagram.com/shabibatfalasteen/" target="_blank" class="insta-post">
+        <img src="media/img6.jpg" alt="@shabibatfalasteen">
+        <div class="insta-overlay"><span>📸</span></div>
+      </a>
+      <a href="https://www.instagram.com/shabibatfalasteen/" target="_blank" class="insta-post">
+        <img src="media/img4.jpg" alt="@shabibatfalasteen">
+        <div class="insta-overlay"><span>📸</span></div>
+      </a>
+      <a href="https://www.instagram.com/shabibatfalasteen/" target="_blank" class="insta-post">
+        <img src="media/img5.jpg" alt="@shabibatfalasteen">
+        <div class="insta-overlay"><span>📸</span></div>
+      </a>
+    </div>
+
+    <div style="text-align:center;margin-top:32px" class="fade-up">
+      <a href="https://www.instagram.com/shabibatfalasteen/" target="_blank" class="btn btn-primary" style="border-radius:50px;padding:14px 40px">
+        📸 تابعنا @shabibatfalasteen
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Instagram Gradient CTA -->
+<section class="insta-section">
+  <h3>🇵🇸 شبيبة فلسطين</h3>
+  <p>نحمل تراثنا بفخر — تابعونا لمشاهدة آخر العروض</p>
+  <a href="https://www.instagram.com/shabibatfalasteen/" target="_blank" class="insta-btn">📸 @shabibatfalasteen</a>
+</section>
+
+<div class="keffiyeh-divider"></div>
+
+<!-- Booking -->
+<section id="booking" class="booking">
+  <div class="container">
+    <div class="section-title fade-up">
+      <div class="line"></div>
+      <h2>احجز الآن</h2>
+      <p>أرسل طلبك وسنتواصل معك عبر واتساب فوراً</p>
+    </div>
+    <div class="booking-inner fade-up">
+      <div class="booking-info">
+        <h3>جاهزون لإحياء مناسبتك</h3>
+        <p>املأ النموذج وسيتم إرسال تفاصيل الحجز مباشرة لفريقنا عبر واتساب. نغطي جميع مناطق الإمارات.</p>
+        <p style="color:#25D366;font-weight:600;font-size:1.1rem">✅ إشعار فوري عبر واتساب عند كل حجز</p>
+        <div style="margin-top:24px">
+          <div class="contact-item">
+            <div class="icon">📱</div>
+            <a href="https://wa.me/971566525500" target="_blank" style="color:#25D366">+971 56 652 5500 (واتساب)</a>
+          </div>
+          <div class="contact-item">
+            <div class="icon">📸</div>
+            <a href="https://www.instagram.com/shabibatfalasteen/" target="_blank">@shabibatfalasteen</a>
+          </div>
+          <div class="contact-item">
+            <div class="icon">📍</div>
+            <span>الإمارات العربية المتحدة</span>
+          </div>
+        </div>
+      </div>
+      <form class="booking-form" id="bookingForm">
+        <div class="form-group">
+          <label>الاسم الكامل</label>
+          <input type="text" id="fname" placeholder="اسمك" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>رقم الهاتف</label>
+            <input type="tel" id="fphone" placeholder="+971..." required>
+          </div>
+          <div class="form-group">
+            <label>نوع المناسبة</label>
+            <select id="fevent">
+              <option value="عرس / زفاف">عرس / زفاف</option>
+              <option value="حفلة خاصة">حفلة خاصة</option>
+              <option value="فعالية شركات">فعالية شركات</option>
+              <option value="مهرجان">مهرجان</option>
+              <option value="أخرى">أخرى</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>التاريخ</label>
+            <input type="date" id="fdate" required>
+          </div>
+          <div class="form-group">
+            <label>المدينة</label>
+            <input type="text" id="fcity" placeholder="دبي، أبوظبي، الشارقة...">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>تفاصيل إضافية</label>
+          <textarea id="fdetails" placeholder="أخبرنا عن مناسبتك — عدد الضيوف، المكان، أي طلبات خاصة..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-green" style="width:100%;justify-content:center;font-size:1.1rem">
+          💬 أرسل الحجز عبر واتساب
+        </button>
+        <p style="text-align:center;color:var(--gray);font-size:.8rem;margin-top:12px">سيتم فتح واتساب مع تفاصيل حجزك تلقائياً</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<div class="flag-bar"></div>
+<footer>
+  <div class="logo">شبيبة <span>فلسطين</span></div>
+  <p>فرقة دبكة فلسطينية محترفة 🇵🇸</p>
+  <p style="margin-top:4px"><a href="https://www.instagram.com/shabibatfalasteen/" target="_blank" style="color:var(--red)">@shabibatfalasteen</a></p>
+  <p style="margin-top:8px;font-size:.8rem">© 2025 شبيبة فلسطين. جميع الحقوق محفوظة.</p>
+</footer>
+
+<script>
+// Nav scroll
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>50);
+});
+document.querySelectorAll('.nav-links a').forEach(a=>{
+  a.addEventListener('click',()=>document.querySelector('.nav-links').classList.remove('open'));
+});
+
+// Scroll animations
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}});
+},{threshold:0.1});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+
+// Video toggle
+function toggleVideo(overlay){
+  const video=overlay.parentElement.querySelector('video');
+  if(video.paused){
+    video.muted=false;
+    video.play();
+    overlay.style.opacity='0';
+    overlay.style.pointerEvents='none';
+  }
+  video.addEventListener('ended',()=>{
+    overlay.style.opacity='';
+    overlay.style.pointerEvents='';
+  },{once:true});
+  video.addEventListener('click',()=>{
+    video.pause();
+    overlay.style.opacity='';
+    overlay.style.pointerEvents='';
+  },{once:true});
+}
+
+// Toast
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),4000);
+}
+
+// Booking form → WhatsApp
+document.getElementById('bookingForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  const name=document.getElementById('fname').value||'—';
+  const phone=document.getElementById('fphone').value||'—';
+  const event=document.getElementById('fevent').value;
+  const date=document.getElementById('fdate').value||'—';
+  const city=document.getElementById('fcity').value||'—';
+  const details=document.getElementById('fdetails').value||'لا يوجد';
+  const msg=encodeURIComponent(`🎵 *حجز جديد — شبيبة فلسطين*\n\n👤 الاسم: ${name}\n📱 الهاتف: ${phone}\n🎉 المناسبة: ${event}\n📅 التاريخ: ${date}\n📍 المدينة: ${city}\n📝 تفاصيل: ${details}`);
+  window.open('https://wa.me/971566525500?text='+msg,'_blank');
+  showToast('✅ تم فتح واتساب — أرسل الرسالة لتأكيد الحجز');
+});
+</script>
+</body>
+</html>
